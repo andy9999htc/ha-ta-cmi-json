@@ -1,0 +1,96 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "TA CMI UVR",
+        "description": "Configure access to your Technische Alternative CMI JSON API.",
+        "data": {
+          "host": "CMI host or IP",
+          "node_id": "CAN node id",
+          "query_params": "Query params (for example I,O,D,La,Ld)",
+          "username": "Username",
+          "password": "Password",
+          "scan_interval": "Polling interval in seconds",
+          "output_states_interval": "Output states interval in seconds (blank to disable)",
+          "reading_names_inputs": "Input reading map (e.g. 1:T_kollektor 2:T_rl)",
+          "reading_names_outputs": "Output reading map",
+          "reading_names_dl_bus": "DL-Bus reading map",
+          "reading_names_logging_analog": "Logging analog reading map",
+          "reading_names_logging_digital": "Logging digital reading map",
+          "include_unit_sensors": "Create unit sensors",
+          "include_pretty_sensors": "Create pretty sensors (value + unit)",
+          "pretty_output_states": "Create pretty output state sensors",
+          "set_commands": "Set command aliases (multiline)"
+        }
+      }
+    },
+    "error": {
+      "auth": "Authentication failed",
+      "cannot_connect": "Cannot connect",
+      "invalid_response": "Invalid API response",
+      "unknown": "Unexpected error"
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "TA CMI UVR options",
+        "description": "Update polling and mapping settings.",
+        "data": {
+          "host": "CMI host or IP",
+          "node_id": "CAN node id",
+          "query_params": "Query params",
+          "username": "Username",
+          "password": "Password",
+          "scan_interval": "Polling interval in seconds",
+          "output_states_interval": "Output states interval in seconds (blank to disable)",
+          "reading_names_inputs": "Input reading map",
+          "reading_names_outputs": "Output reading map",
+          "reading_names_dl_bus": "DL-Bus reading map",
+          "reading_names_logging_analog": "Logging analog reading map",
+          "reading_names_logging_digital": "Logging digital reading map",
+          "include_unit_sensors": "Create unit sensors",
+          "include_pretty_sensors": "Create pretty sensors (value + unit)",
+          "pretty_output_states": "Create pretty output state sensors",
+          "set_commands": "Set command aliases (multiline)"
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "status": {
+        "name": "Status"
+      },
+      "mapped_value": {
+        "name": "Mapped value"
+      },
+      "mapped_unit": {
+        "name": "Mapped unit"
+      },
+      "mapped_pretty": {
+        "name": "Mapped pretty"
+      },
+      "mapped_ras": {
+        "name": "Mapped RAS"
+      },
+      "mapped_ras_pretty": {
+        "name": "Mapped RAS pretty"
+      },
+      "output_state": {
+        "name": "Output state"
+      },
+      "output_state_pretty": {
+        "name": "Output state pretty"
+      }
+    },
+    "binary_sensor": {
+      "connection_ok": {
+        "name": "Connection OK"
+      },
+      "output_active": {
+        "name": "Output active"
+      }
+    }
+  }
+}

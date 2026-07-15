@@ -1,0 +1,7 @@
+{
+  "name": "TA CMI UVR (unofficial)",
+  "content_in_root": false,
+  "render_readme": true,
+  "country": ["AT", "DE"],
+  "homeassistant": "2024.1.0"
+}

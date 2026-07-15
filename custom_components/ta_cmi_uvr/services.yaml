@@ -1,0 +1,115 @@
+update:
+  name: Update values
+  description: Trigger immediate polling of CMI JSON values.
+  fields:
+    entry_id:
+      name: Entry ID
+      description: Config entry id when multiple integrations are configured.
+      required: false
+      selector:
+        text:
+
+read_output_states:
+  name: Read output states
+  description: Trigger immediate refresh of output states from agx2.cgi.
+  fields:
+    entry_id:
+      name: Entry ID
+      description: Config entry id when multiple integrations are configured.
+      required: false
+      selector:
+        text:
+
+fixwert_analog:
+  name: Set fixwert analog
+  description: Write analog fix value by index.
+  fields:
+    entry_id:
+      name: Entry ID
+      required: false
+      selector:
+        text:
+    index:
+      name: Index
+      description: 1-based Fixwert index.
+      required: true
+      selector:
+        number:
+          min: 1
+          mode: box
+    value:
+      name: Value
+      description: Analog value for this Fixwert.
+      required: true
+      selector:
+        text:
+
+fixwert_digital:
+  name: Set fixwert digital
+  description: Write digital fix value by index.
+  fields:
+    entry_id:
+      name: Entry ID
+      required: false
+      selector:
+        text:
+    index:
+      name: Index
+      description: 1-based Fixwert index.
+      required: true
+      selector:
+        number:
+          min: 1
+          mode: box
+    value:
+      name: Value
+      description: Digital value (typically 0 or 1).
+      required: true
+      selector:
+        text:
+
+fixwert_impulse:
+  name: Set fixwert impulse
+  description: Trigger impulse fixwert by index.
+  fields:
+    entry_id:
+      name: Entry ID
+      required: false
+      selector:
+        text:
+    index:
+      name: Index
+      description: 1-based Fixwert index.
+      required: true
+      selector:
+        number:
+          min: 1
+          mode: box
+    value:
+      name: Value
+      description: Impulse value (typically 1).
+      required: true
+      selector:
+        text:
+
+execute_set_command:
+  name: Execute set command
+  description: Execute a command alias from set_commands.
+  fields:
+    entry_id:
+      name: Entry ID
+      required: false
+      selector:
+        text:
+    command:
+      name: Command
+      description: Command alias (first token in set_commands line).
+      required: true
+      selector:
+        text:
+    value:
+      name: Value override
+      description: Optional value override when command has no fixed value.
+      required: false
+      selector:
+        text:

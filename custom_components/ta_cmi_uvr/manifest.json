@@ -1,0 +1,14 @@
+{
+  "domain": "ta_cmi_uvr",
+  "name": "TA CMI UVR (unofficial)",
+  "codeowners": ["@andy9999htc"],
+  "config_flow": true,
+  "documentation": "https://github.com/andy9999htc/ha-ta-cmi-json",
+  "iot_class": "local_polling",
+  "issue_tracker": "https://github.com/andy9999htc/ha-ta-cmi-json/issues",
+  "requirements": [
+    "requests>=2.31.0",
+    "voluptuous>=0.12.0"
+  ],
+  "version": "0.1.0"
+}

@@ -1,0 +1,96 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "TA CMI UVR",
+        "description": "Zugriff auf die Technische Alternative CMI JSON API konfigurieren.",
+        "data": {
+          "host": "CMI Host oder IP",
+          "node_id": "CAN Node-ID",
+          "query_params": "Query-Parameter (z.B. I,O,D,La,Ld)",
+          "username": "Benutzername",
+          "password": "Passwort",
+          "scan_interval": "Abfrageintervall in Sekunden",
+          "output_states_interval": "Intervall Ausgangsstatus in Sekunden (leer = aus)",
+          "reading_names_inputs": "Input-Reading-Mapping (z.B. 1:T_kollektor 2:T_rl)",
+          "reading_names_outputs": "Output-Reading-Mapping",
+          "reading_names_dl_bus": "DL-Bus-Reading-Mapping",
+          "reading_names_logging_analog": "Logging Analog Reading-Mapping",
+          "reading_names_logging_digital": "Logging Digital Reading-Mapping",
+          "include_unit_sensors": "Einheiten-Sensoren erstellen",
+          "include_pretty_sensors": "Pretty-Sensoren erstellen (Wert + Einheit)",
+          "pretty_output_states": "Pretty-Ausgangsstatus-Sensoren erstellen",
+          "set_commands": "Set-Kommando-Aliase (mehrzeilig)"
+        }
+      }
+    },
+    "error": {
+      "auth": "Authentifizierung fehlgeschlagen",
+      "cannot_connect": "Verbindung fehlgeschlagen",
+      "invalid_response": "Ungueltige API-Antwort",
+      "unknown": "Unerwarteter Fehler"
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "TA CMI UVR Optionen",
+        "description": "Abfrage- und Mapping-Einstellungen aktualisieren.",
+        "data": {
+          "host": "CMI Host oder IP",
+          "node_id": "CAN Node-ID",
+          "query_params": "Query-Parameter",
+          "username": "Benutzername",
+          "password": "Passwort",
+          "scan_interval": "Abfrageintervall in Sekunden",
+          "output_states_interval": "Intervall Ausgangsstatus in Sekunden (leer = aus)",
+          "reading_names_inputs": "Input-Reading-Mapping",
+          "reading_names_outputs": "Output-Reading-Mapping",
+          "reading_names_dl_bus": "DL-Bus-Reading-Mapping",
+          "reading_names_logging_analog": "Logging Analog Reading-Mapping",
+          "reading_names_logging_digital": "Logging Digital Reading-Mapping",
+          "include_unit_sensors": "Einheiten-Sensoren erstellen",
+          "include_pretty_sensors": "Pretty-Sensoren erstellen (Wert + Einheit)",
+          "pretty_output_states": "Pretty-Ausgangsstatus-Sensoren erstellen",
+          "set_commands": "Set-Kommando-Aliase (mehrzeilig)"
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "status": {
+        "name": "Status"
+      },
+      "mapped_value": {
+        "name": "Gemappter Wert"
+      },
+      "mapped_unit": {
+        "name": "Gemappte Einheit"
+      },
+      "mapped_pretty": {
+        "name": "Gemappter Pretty-Wert"
+      },
+      "mapped_ras": {
+        "name": "Gemappter RAS"
+      },
+      "mapped_ras_pretty": {
+        "name": "Gemappter RAS Pretty"
+      },
+      "output_state": {
+        "name": "Ausgangsstatus"
+      },
+      "output_state_pretty": {
+        "name": "Ausgangsstatus Pretty"
+      }
+    },
+    "binary_sensor": {
+      "connection_ok": {
+        "name": "Verbindung OK"
+      },
+      "output_active": {
+        "name": "Ausgang aktiv"
+      }
+    }
+  }
+}
