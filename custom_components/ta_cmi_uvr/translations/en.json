@@ -27,6 +27,7 @@
     "error": {
       "auth": "Authentication failed",
       "cannot_connect": "Cannot connect",
+      "invalid_output_states_interval": "Output states interval must be empty or a number >= 5",
       "invalid_response": "Invalid API response",
       "unknown": "Unexpected error"
     }

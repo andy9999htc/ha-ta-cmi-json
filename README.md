@@ -12,6 +12,12 @@ This project mirrors the structure and behavior of the Remocon integration, but 
 
 - No unreleased changes yet.
 
+### v0.1.1
+
+- Fixed Home Assistant config flow crash caused by non-serializable voluptuous schema for `output_states_interval`.
+- Added robust parsing/validation for optional output states interval in config and options flow (empty or integer >= 5).
+- Added regression tests for optional interval parsing and schema compatibility.
+
 ### v0.1.0
 
 - Initial release of the TA CMI UVR integration.
