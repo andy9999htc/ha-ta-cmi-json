@@ -49,6 +49,12 @@ class TaCmiUvrConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
         return TaCmiUvrOptionsFlow(config_entry)
 
     def _build_schema(self, defaults: dict[str, Any]) -> vol.Schema:
+        output_states_interval_default = defaults.get(CONF_OUTPUT_STATES_INTERVAL)
+        if output_states_interval_default in (None, ""):
+            output_states_interval_default = ""
+        else:
+            output_states_interval_default = str(output_states_interval_default)
+
         return vol.Schema(
             {
                 vol.Required(CONF_HOST, default=defaults.get(CONF_HOST, "")): str,
@@ -63,8 +69,8 @@ class TaCmiUvrConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
                 ),
                 vol.Optional(
                     CONF_OUTPUT_STATES_INTERVAL,
-                    default=defaults.get(CONF_OUTPUT_STATES_INTERVAL, ""),
-                ): vol.Any("", vol.All(vol.Coerce(int), vol.Range(min=MIN_OUTPUT_STATES_INTERVAL))),
+                    default=output_states_interval_default,
+                ): str,
                 vol.Optional(
                     CONF_READING_NAMES_INPUTS,
                     default=defaults.get(CONF_READING_NAMES_INPUTS, ""),
@@ -101,11 +107,30 @@ class TaCmiUvrConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
             }
         )
 
+    @staticmethod
+    def _parse_output_states_interval(value: Any) -> int | None:
+        """Parse optional output states interval from config flow input."""
+        if value in (None, ""):
+            return None
+
+        parsed = int(value)
+        if parsed < MIN_OUTPUT_STATES_INTERVAL:
+            raise ValueError
+        return parsed
+
     async def async_step_user(self, user_input: dict[str, Any] | None = None) -> FlowResult:
         """Handle initial setup."""
         errors: dict[str, str] = {}
 
         if user_input is not None:
+            try:
+                user_input[CONF_OUTPUT_STATES_INTERVAL] = self._parse_output_states_interval(
+                    user_input.get(CONF_OUTPUT_STATES_INTERVAL)
+                )
+            except (TypeError, ValueError):
+                errors[CONF_OUTPUT_STATES_INTERVAL] = "invalid_output_states_interval"
+
+        if user_input is not None and not errors:
             try:
                 client = TaCmiClient(
                     host=user_input[CONF_HOST],
@@ -129,10 +154,6 @@ class TaCmiUvrConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
                 await self.async_set_unique_id(unique)
                 self._abort_if_unique_id_configured()
 
-                output_interval = user_input.get(CONF_OUTPUT_STATES_INTERVAL)
-                if output_interval == "":
-                    user_input[CONF_OUTPUT_STATES_INTERVAL] = None
-
                 return self.async_create_entry(
                     title=f"TA CMI {user_input[CONF_HOST]}:{user_input[CONF_NODE_ID]}",
                     data=user_input,
@@ -150,8 +171,18 @@ class TaCmiUvrOptionsFlow(config_entries.OptionsFlow):
     async def async_step_init(self, user_input: dict[str, Any] | None = None) -> FlowResult:
         """Manage options."""
         if user_input is not None:
-            if user_input.get(CONF_OUTPUT_STATES_INTERVAL) == "":
-                user_input[CONF_OUTPUT_STATES_INTERVAL] = None
+            try:
+                user_input[CONF_OUTPUT_STATES_INTERVAL] = TaCmiUvrConfigFlow._parse_output_states_interval(
+                    user_input.get(CONF_OUTPUT_STATES_INTERVAL)
+                )
+            except (TypeError, ValueError):
+                schema = TaCmiUvrConfigFlow()._build_schema(user_input)
+                return self.async_show_form(
+                    step_id="init",
+                    data_schema=schema,
+                    errors={CONF_OUTPUT_STATES_INTERVAL: "invalid_output_states_interval"},
+                )
+
             return self.async_create_entry(title="", data=user_input)
 
         current = dict(self.config_entry.data)

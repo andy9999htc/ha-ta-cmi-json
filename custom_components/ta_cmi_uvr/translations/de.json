@@ -27,6 +27,7 @@
     "error": {
       "auth": "Authentifizierung fehlgeschlagen",
       "cannot_connect": "Verbindung fehlgeschlagen",
+      "invalid_output_states_interval": "Intervall Ausgangsstatus muss leer oder eine Zahl >= 5 sein",
       "invalid_response": "Ungueltige API-Antwort",
       "unknown": "Unerwarteter Fehler"
     }
