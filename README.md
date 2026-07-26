@@ -122,13 +122,13 @@ python standalone_api_test.py
 PowerShell example:
 
 ```powershell
-$env:TA_CMI_HOST="192.168.4.250"
+$env:TA_CMI_HOST="192.168.121.21"
 $env:TA_CMI_NODE_ID="1"
 $env:TA_CMI_USERNAME="admin"
 $env:TA_CMI_PASSWORD="admin"
 $env:TA_CMI_QUERY_PARAMS="I,O,D"
-$env:TA_CMI_READING_MAP_INPUTS="1:T_kollektor 2:T_rl"
-$env:TA_CMI_READING_MAP_OUTPUTS="1:out_pump"
+$env:TA_CMI_READING_MAP_INPUTS="5:t_heizkreis_vl 6:t_aussen 7:stromzaehler_wp0 8:t_warmwasser 9:stoerung_pelletskessel 10:stoerung_wp 15:pv_ueberschuss 16:stromzaehler_wp"
+$env:TA_CMI_READING_MAP_OUTPUTS="1:heizkreispumpe 5:waermepumpe5 6:waermepumpe6 7:kessel" 
 python standalone_api_live_test.py
 ```
 
@@ -143,9 +143,9 @@ Optional write test (caution):
 
 ```powershell
 $env:TA_CMI_RUN_WRITE="1"
-$env:TA_CMI_WRITE_KIND="fixwertImpuls"
-$env:TA_CMI_WRITE_INDEX="3"
-$env:TA_CMI_WRITE_VALUE="1"
+$env:TA_CMI_WRITE_KIND="fixwertAnalog"
+$env:TA_CMI_WRITE_INDEX="1"
+$env:TA_CMI_WRITE_VALUE="3"
 python standalone_api_live_test.py
 ```
 
